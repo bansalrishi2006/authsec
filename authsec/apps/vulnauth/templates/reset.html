@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Reset Password</h1>
+    <p>{{ message }}</p>
+    <form method="post">
+      <input type="text" name="username" placeholder="Username" required />
+      <button type="submit">Generate Reset Token</button>
+    </form>
+    <p>{{ token }}</p>
+  </body>
+</html>

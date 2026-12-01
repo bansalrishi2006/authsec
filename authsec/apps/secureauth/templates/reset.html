@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Reset Password</h1>
+    <p>{{ message }}</p>
+    <form method="post">
+      {{ form.csrf_token }}
+      <input type="text" name="username" placeholder="Username" required />
+      <button type="submit">Request Reset</button>
+    </form>
+  </body>
+</html>

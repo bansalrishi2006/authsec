@@ -1,0 +1,14 @@
+flask
+flask-sqlalchemy
+flask-limiter
+flask-wtf
+bcrypt
+pyjwt
+pyotp
+requests
+pyqt6
+matplotlib
+jinja2
+weasyprint
+pyyaml
+python-dotenv

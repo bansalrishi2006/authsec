@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1, h2 { color: #1f3c88; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f0f4ff; }
+    .vuln { color: #b00020; font-weight: bold; }
+    .safe { color: #0f7b0f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>AuthSec Comparator Security Assessment</h1>
+  <p><strong>Generated:</strong> {{ generated_at }}</p>
+  <h2>Executive Summary</h2>
+  <p>VulnAuth vulnerable findings: {{ summary.vuln_vulnerable }}</p>
+  <p>SecureAuth vulnerable findings: {{ summary.secure_vulnerable }}</p>
+
+  <h2>Severity Breakdown</h2>
+  <table>
+    <tr><th>Severity</th><th>VulnAuth</th><th>SecureAuth</th></tr>
+    {% for sev, vals in severity.items() %}
+    <tr><td>{{ sev }}</td><td>{{ vals.vuln }}</td><td>{{ vals.secure }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Findings</h2>
+  <table>
+    <tr><th>Attack</th><th>Target</th><th>Status</th><th>Severity</th><th>CWE</th><th>Evidence</th><th>Remediation</th></tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.attack_name }}</td>
+      <td>{{ row.target }}</td>
+      <td class="{{ 'vuln' if row.vulnerable else 'safe' }}">{{ 'Vulnerable' if row.vulnerable else 'Not Vulnerable' }}</td>
+      <td>{{ row.severity }}</td>
+      <td>{{ row.cwe_id }}</td>
+      <td>{{ row.evidence }}</td>
+      <td>{{ row.remediation }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
